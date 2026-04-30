@@ -1,0 +1,101 @@
+<div class="max-w-screen-xl mx-auto px-4 py-10">
+  <h1 class="text-3xl font-bold text-gray-800 mb-8">
+    <i class="fa-solid fa-cart-shopping text-green-600 mr-3"></i>Shopping Cart
+  </h1>
+
+  @if (isLoading) {
+    <div class="space-y-4">
+      @for (i of [1,2,3]; track i) {
+        <div class="bg-white rounded-2xl p-4 flex gap-4 animate-pulse">
+          <div class="bg-gray-200 rounded-xl w-24 h-24"></div>
+          <div class="flex-1 space-y-2">
+            <div class="bg-gray-200 rounded h-4 w-3/4"></div>
+            <div class="bg-gray-200 rounded h-4 w-1/3"></div>
+            <div class="bg-gray-200 rounded h-8 w-1/4"></div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (!cartData || !cartData.products?.length) {
+    <div class="text-center py-20">
+      <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i class="fa-solid fa-cart-shopping text-4xl text-gray-300"></i>
+      </div>
+      <h2 class="text-xl font-semibold text-gray-700 mb-2">Your cart is empty</h2>
+      <p class="text-gray-400 text-sm mb-6">Add some products to get started</p>
+      <a routerLink="/products"
+        class="inline-block bg-green-600 text-white px-6 py-2.5 rounded-xl hover:bg-green-700 transition font-semibold">
+        <i class="fa-solid fa-arrow-left mr-2"></i>Continue Shopping
+      </a>
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Cart Items -->
+      <div class="lg:col-span-2 space-y-4">
+        @for (item of cartData.products; track item._id) {
+          <div class="bg-white rounded-2xl shadow-sm p-4 flex gap-4 items-center">
+            <img [src]="item.product.imageCover" [alt]="item.product.title"
+              class="w-24 h-24 object-cover rounded-xl flex-shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h3 class="text-gray-800 font-semibold text-sm line-clamp-2 mb-1">{{ item.product.title }}</h3>
+              <p class="text-green-600 font-bold text-lg">{{ item.price | currency:'EGP':'symbol':'1.0-0' }}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button (click)="updateQty(item.product._id, item.count - 1)"
+                  class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition">
+                  <i class="fa-solid fa-minus text-xs text-gray-600"></i>
+                </button>
+                <span class="font-bold w-8 text-center text-gray-800">{{ item.count }}</span>
+                <button (click)="updateQty(item.product._id, item.count + 1)"
+                  class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition">
+                  <i class="fa-solid fa-plus text-xs text-gray-600"></i>
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+              <span class="text-sm font-semibold text-gray-700">
+                {{ (item.price * item.count) | currency:'EGP':'symbol':'1.0-0' }}
+              </span>
+              <button (click)="removeItem(item.product._id)"
+                class="text-gray-300 hover:text-red-500 transition p-1">
+                <i class="fa-solid fa-trash text-sm"></i>
+              </button>
+            </div>
+          </div>
+        }
+        <div class="flex justify-end">
+          <button (click)="clearCart()"
+            class="text-red-400 hover:text-red-600 text-sm flex items-center gap-1 transition">
+            <i class="fa-solid fa-trash"></i> Clear Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="bg-white rounded-2xl shadow-sm p-6 h-fit sticky top-20">
+        <h2 class="text-lg font-bold text-gray-800 mb-5">Order Summary</h2>
+        <div class="space-y-3 text-sm text-gray-600 mb-4 border-b border-gray-100 pb-4">
+          <div class="flex justify-between">
+            <span>Items ({{ cartData.products?.length }})</span>
+            <span class="font-semibold text-gray-800">{{ cartData.totalCartPrice | currency:'EGP':'symbol':'1.0-0' }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Shipping</span>
+            <span class="text-green-600 font-semibold">Free</span>
+          </div>
+        </div>
+        <div class="flex justify-between font-bold text-gray-800 text-lg mb-6">
+          <span>Total</span>
+          <span class="text-green-600">{{ cartData.totalCartPrice | currency:'EGP':'symbol':'1.0-0' }}</span>
+        </div>
+        <a [routerLink]="['/checkout', cartData._id]"
+          class="block w-full bg-green-600 hover:bg-green-700 text-white text-center font-semibold py-3 rounded-xl transition">
+          Proceed to Checkout <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+        <a routerLink="/products"
+          class="block w-full text-center text-green-600 font-medium py-2 mt-3 hover:underline text-sm">
+          Continue Shopping
+        </a>
+      </div>
+    </div>
+  }
+</div>

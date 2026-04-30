@@ -1,0 +1,43 @@
+<div class="max-w-screen-xl mx-auto px-4 py-10">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-800">Our Brands</h1>
+      <p class="text-gray-500 text-sm mt-1">Discover products from top brands worldwide</p>
+    </div>
+    <div class="relative w-full md:w-72">
+      <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+      <input [(ngModel)]="searchTerm" (input)="onSearch()" type="text" placeholder="Search brands..."
+        class="w-full pl-9 pr-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-green-500 outline-none transition" />
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      @for (i of [1,2,3,4,5,6,7,8,9,10,11,12]; track i) {
+        <div class="bg-white rounded-2xl animate-pulse p-6 flex items-center justify-center h-28 shadow-sm">
+          <div class="bg-gray-200 rounded w-20 h-10"></div>
+        </div>
+      }
+    </div>
+  } @else if (!filteredBrands.length) {
+    <div class="text-center py-20">
+      <i class="fa-solid fa-magnifying-glass text-5xl text-gray-200 mb-4"></i>
+      <p class="text-gray-500">No brands found for "{{ searchTerm }}"</p>
+    </div>
+  } @else {
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      @for (brand of filteredBrands; track brand._id) {
+        <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col items-center justify-center gap-3 group cursor-pointer border border-transparent hover:border-green-200">
+          <div class="w-20 h-14 flex items-center justify-center overflow-hidden">
+            <img [src]="brand.image" [alt]="brand.name"
+              class="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-300" />
+          </div>
+          <span class="text-xs text-gray-600 font-medium text-center group-hover:text-green-600 transition line-clamp-2">
+            {{ brand.name }}
+          </span>
+        </div>
+      }
+    </div>
+  }
+</div>

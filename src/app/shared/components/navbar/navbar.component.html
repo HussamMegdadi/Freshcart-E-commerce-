@@ -1,0 +1,60 @@
+<nav class="bg-white border-b border-gray-200 fixed w-full z-50 top-0">
+  <div class="max-w-screen-xl mx-auto px-4 flex items-center justify-between h-16">
+
+    <!-- Logo -->
+    <a routerLink="/home" class="flex items-center gap-2">
+      <span class="text-2xl font-bold text-green-600">Fresh<span class="text-gray-800">Cart</span></span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <a routerLink="/home" routerLinkActive="text-green-600 font-semibold"
+         class="text-gray-600 hover:text-green-600 transition text-sm">Home</a>
+      <a routerLink="/products" routerLinkActive="text-green-600 font-semibold"
+         class="text-gray-600 hover:text-green-600 transition text-sm">Products</a>
+      <a routerLink="/categories" routerLinkActive="text-green-600 font-semibold"
+         class="text-gray-600 hover:text-green-600 transition text-sm">Categories</a>
+      <a routerLink="/brands" routerLinkActive="text-green-600 font-semibold"
+         class="text-gray-600 hover:text-green-600 transition text-sm">Brands</a>
+    </div>
+
+    <!-- Icons -->
+    <div class="hidden md:flex items-center gap-4">
+      <a routerLink="/wishlist" class="relative text-gray-600 hover:text-green-600 transition">
+        <i class="fa-regular fa-heart text-xl"></i>
+      </a>
+      <a routerLink="/cart" class="relative text-gray-600 hover:text-green-600 transition">
+        <i class="fa-solid fa-cart-shopping text-xl"></i>
+        @if (cartService.cartCount() > 0) {
+          <span class="absolute -top-2 -right-2 bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+            {{ cartService.cartCount() }}
+          </span>
+        }
+      </a>
+      <button (click)="authService.logout()"
+        class="text-sm text-white bg-green-600 hover:bg-green-700 px-4 py-1.5 rounded-lg transition">
+        Logout
+      </button>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button (click)="menuOpen = !menuOpen" class="md:hidden text-gray-600">
+      <i class="fa-solid fa-bars text-xl"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (menuOpen) {
+    <div class="md:hidden bg-white border-t border-gray-100 px-4 py-3 flex flex-col gap-3">
+      <a routerLink="/home" (click)="menuOpen=false" class="text-gray-700 hover:text-green-600 text-sm">Home</a>
+      <a routerLink="/products" (click)="menuOpen=false" class="text-gray-700 hover:text-green-600 text-sm">Products</a>
+      <a routerLink="/categories" (click)="menuOpen=false" class="text-gray-700 hover:text-green-600 text-sm">Categories</a>
+      <a routerLink="/brands" (click)="menuOpen=false" class="text-gray-700 hover:text-green-600 text-sm">Brands</a>
+      <a routerLink="/wishlist" (click)="menuOpen=false" class="text-gray-700 hover:text-green-600 text-sm">Wishlist</a>
+      <a routerLink="/cart" (click)="menuOpen=false" class="text-gray-700 hover:text-green-600 text-sm">
+        Cart ({{ cartService.cartCount() }})
+      </a>
+      <button (click)="authService.logout()" class="text-left text-red-500 text-sm">Logout</button>
+    </div>
+  }
+</nav>

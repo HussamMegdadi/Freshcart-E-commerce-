@@ -1,0 +1,97 @@
+<div class="max-w-2xl mx-auto px-4 py-10">
+  <h1 class="text-3xl font-bold text-gray-800 mb-2">
+    <i class="fa-solid fa-bag-shopping text-green-600 mr-3"></i>Checkout
+  </h1>
+  <p class="text-gray-500 text-sm mb-8">Fill in your shipping details to complete your order</p>
+
+  <!-- Steps -->
+  <div class="flex items-center gap-2 mb-8">
+    @for (step of checkoutSteps; track step.num) {
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-green-600 text-white">
+          {{ step.num }}
+        </div>
+        <span class="text-sm text-gray-600 hidden sm:block">{{ step.label }}</span>
+        @if (step.num < 2) {
+          <i class="fa-solid fa-chevron-right text-gray-300 text-xs mx-2"></i>
+        }
+      </div>
+    }
+  </div>
+
+  <form [formGroup]="form" class="bg-white rounded-2xl shadow-sm p-6 space-y-5">
+    <h2 class="text-lg font-semibold text-gray-800 border-b border-gray-100 pb-4">
+      <i class="fa-solid fa-location-dot text-green-600 mr-2"></i>Shipping Address
+    </h2>
+
+    <!-- Details -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Address Details <span class="text-red-400">*</span></label>
+      <textarea formControlName="details" rows="3"
+        placeholder="Street name, building number, apartment number..."
+        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition resize-none"
+        [class.border-red-400]="form.get('details')?.invalid && form.get('details')?.touched"></textarea>
+      @if (form.get('details')?.invalid && form.get('details')?.touched) {
+        <p class="text-red-500 text-xs mt-1"><i class="fa-solid fa-circle-exclamation mr-1"></i>Address is required</p>
+      }
+    </div>
+
+    <!-- Phone -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number <span class="text-red-400">*</span></label>
+      <div class="relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">🇪🇬</span>
+        <input formControlName="phone" type="tel" placeholder="01xxxxxxxxx"
+          class="w-full border border-gray-300 rounded-xl pl-9 pr-4 py-3 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition"
+          [class.border-red-400]="form.get('phone')?.invalid && form.get('phone')?.touched" />
+      </div>
+      @if (form.get('phone')?.invalid && form.get('phone')?.touched) {
+        <p class="text-red-500 text-xs mt-1"><i class="fa-solid fa-circle-exclamation mr-1"></i>Enter a valid Egyptian phone number</p>
+      }
+    </div>
+
+    <!-- City -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">City <span class="text-red-400">*</span></label>
+      <input formControlName="city" type="text" placeholder="e.g. Cairo, Alexandria, Giza..."
+        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition"
+        [class.border-red-400]="form.get('city')?.invalid && form.get('city')?.touched" />
+      @if (form.get('city')?.invalid && form.get('city')?.touched) {
+        <p class="text-red-500 text-xs mt-1"><i class="fa-solid fa-circle-exclamation mr-1"></i>City is required</p>
+      }
+    </div>
+
+    <!-- Payment Methods -->
+    <div class="pt-4 border-t border-gray-100">
+      <h3 class="text-sm font-semibold text-gray-700 mb-4">
+        <i class="fa-solid fa-credit-card text-green-600 mr-2"></i>Payment Method
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button type="button" (click)="cashOrder()" [disabled]="isLoading"
+          class="flex items-center justify-center gap-3 bg-green-600 hover:bg-green-700 disabled:bg-green-300 text-white font-semibold py-4 rounded-xl transition shadow-sm hover:shadow-md">
+          @if (isLoading) {
+            <i class="fa-solid fa-spinner fa-spin"></i>
+          } @else {
+            <i class="fa-solid fa-money-bill-wave text-lg"></i>
+          }
+          <div class="text-left">
+            <p class="font-semibold">Cash on Delivery</p>
+            <p class="text-xs opacity-75">Pay when you receive</p>
+          </div>
+        </button>
+        <button type="button" (click)="onlineOrder()" [disabled]="isLoading"
+          class="flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white font-semibold py-4 rounded-xl transition shadow-sm hover:shadow-md">
+          @if (isLoading) {
+            <i class="fa-solid fa-spinner fa-spin"></i>
+          } @else {
+            <i class="fa-solid fa-credit-card text-lg"></i>
+          }
+          <div class="text-left">
+            <p class="font-semibold">Online Payment</p>
+            <p class="text-xs opacity-75">Pay securely online</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

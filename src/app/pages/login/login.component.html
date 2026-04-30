@@ -1,0 +1,48 @@
+<div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 m-4">
+  <div class="text-center mb-8">
+    <h1 class="text-3xl font-bold text-green-600">Fresh<span class="text-gray-800">Cart</span></h1>
+    <p class="text-gray-500 text-sm mt-1">Welcome back!</p>
+  </div>
+
+  @if (apiError) {
+    <div class="bg-red-50 border border-red-200 text-red-600 rounded-lg px-4 py-3 text-sm mb-4">
+      {{ apiError }}
+    </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+      <input formControlName="email" type="email" placeholder="john@example.com"
+        class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition"
+        [class.border-red-400]="form.get('email')?.invalid && form.get('email')?.touched" />
+      @if (form.get('email')?.invalid && form.get('email')?.touched) {
+        <p class="text-red-500 text-xs mt-1">Enter a valid email</p>
+      }
+    </div>
+
+    <div>
+      <div class="flex justify-between mb-1">
+        <label class="block text-sm font-medium text-gray-700">Password</label>
+        <a routerLink="/forget-password" class="text-xs text-green-600 hover:underline">Forgot password?</a>
+      </div>
+      <input formControlName="password" type="password" placeholder="••••••••"
+        class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition"
+        [class.border-red-400]="form.get('password')?.invalid && form.get('password')?.touched" />
+      @if (form.get('password')?.invalid && form.get('password')?.touched) {
+        <p class="text-red-500 text-xs mt-1">Password must be at least 6 characters</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="isLoading"
+      class="w-full bg-green-600 hover:bg-green-700 disabled:bg-green-300 text-white font-semibold py-2.5 rounded-lg transition flex items-center justify-center gap-2">
+      @if (isLoading) { <i class="fa-solid fa-spinner fa-spin"></i> }
+      Sign In
+    </button>
+  </form>
+
+  <p class="text-center text-sm text-gray-500 mt-6">
+    Don't have an account?
+    <a routerLink="/register" class="text-green-600 font-semibold hover:underline">Register</a>
+  </p>
+</div>

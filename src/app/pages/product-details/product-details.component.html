@@ -1,0 +1,103 @@
+<div class="max-w-screen-xl mx-auto px-4 py-10">
+  @if (isLoading) {
+    <div class="animate-pulse grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div class="bg-gray-200 rounded-2xl h-96"></div>
+      <div class="space-y-4">
+        <div class="bg-gray-200 rounded h-8 w-3/4"></div>
+        <div class="bg-gray-200 rounded h-4 w-1/2"></div>
+        <div class="bg-gray-200 rounded h-24"></div>
+        <div class="bg-gray-200 rounded h-10 w-1/3"></div>
+        <div class="bg-gray-200 rounded h-12"></div>
+      </div>
+    </div>
+  } @else if (product) {
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <!-- Images -->
+      <div>
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden mb-4">
+          <img [src]="selectedImage" [alt]="product.title"
+            class="w-full h-96 object-contain p-4" />
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-2">
+          <img [src]="product.imageCover" (click)="selectedImage = product.imageCover"
+            class="w-16 h-16 object-cover rounded-lg cursor-pointer border-2 transition flex-shrink-0"
+            [class.border-green-500]="selectedImage === product.imageCover"
+            [class.border-transparent]="selectedImage !== product.imageCover" />
+          @for (img of product.images; track img) {
+            <img [src]="img" (click)="selectedImage = img"
+              class="w-16 h-16 object-cover rounded-lg cursor-pointer border-2 transition flex-shrink-0"
+              [class.border-green-500]="selectedImage === img"
+              [class.border-transparent]="selectedImage !== img" />
+          }
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full font-medium">
+          {{ product.category?.name }}
+        </span>
+        <h1 class="text-2xl font-bold text-gray-800 mt-3 mb-2">{{ product.title }}</h1>
+
+        <!-- Brand -->
+        @if (product.brand) {
+          <p class="text-sm text-gray-500 mb-2">Brand: <span class="font-medium text-gray-700">{{ product.brand.name }}</span></p>
+        }
+
+        <!-- Rating -->
+        <div class="flex items-center gap-2 mb-4">
+          <div class="flex text-yellow-400 gap-0.5">
+            @for (i of [1,2,3,4,5]; track i) {
+              <i class="fa-star text-sm"
+                 [class]="i <= Math.round(product.ratingsAverage) ? 'fa-solid' : 'fa-regular'"></i>
+            }
+          </div>
+          <span class="text-gray-500 text-sm">({{ product.ratingsQuantity }} reviews)</span>
+          <span class="text-green-600 font-semibold text-sm">{{ product.ratingsAverage }}/5</span>
+        </div>
+
+        <p class="text-gray-600 text-sm leading-relaxed mb-6">{{ product.description }}</p>
+
+        <div class="text-3xl font-bold text-green-600 mb-6">
+          {{ product.price | currency:'EGP':'symbol':'1.0-0' }}
+        </div>
+
+        <!-- Quantity sold -->
+        @if (product.sold) {
+          <p class="text-sm text-gray-400 mb-4"><i class="fa-solid fa-fire text-orange-400 mr-1"></i> {{ product.sold }} sold</p>
+        }
+
+        <div class="flex gap-3">
+          <button (click)="addToCart()" [disabled]="addingToCart"
+            class="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-green-300 text-white font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2">
+            @if (addingToCart) {
+              <i class="fa-solid fa-spinner fa-spin"></i>
+            } @else {
+              <i class="fa-solid fa-cart-shopping"></i>
+            }
+            Add to Cart
+          </button>
+          <button (click)="toggleWishlist()"
+            class="w-12 h-12 bg-white border-2 rounded-xl flex items-center justify-center transition hover:scale-110"
+            [class.border-red-400]="isWishlisted()"
+            [class.border-gray-200]="!isWishlisted()">
+            <i class="fa-heart text-xl transition-colors"
+               [class]="isWishlisted() ? 'fa-solid text-red-500' : 'fa-regular text-gray-400'"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    @if (relatedProducts.length) {
+      <div class="mt-16">
+        <h2 class="text-xl font-bold text-gray-800 mb-6">Related Products</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          @for (p of relatedProducts; track p._id) {
+            <app-product-card [product]="p" />
+          }
+        </div>
+      </div>
+    }
+  }
+</div>

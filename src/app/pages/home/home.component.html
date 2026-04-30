@@ -1,0 +1,91 @@
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-green-50 to-emerald-100 py-20 px-4">
+  <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row items-center gap-10">
+    <div class="flex-1">
+      <span class="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        🛒 Free delivery on orders over 500 EGP
+      </span>
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 leading-tight mb-4">
+        Fresh Groceries <br/><span class="text-green-600">Delivered Fast</span>
+      </h1>
+      <p class="text-gray-500 text-lg mb-8">
+        Shop thousands of products at the best prices. Fresh, fast, and reliable.
+      </p>
+      <div class="flex gap-3 flex-wrap">
+        <a routerLink="/products"
+          class="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-3 rounded-xl transition shadow-lg hover:shadow-xl">
+          Shop Now <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+        <a routerLink="/categories"
+          class="inline-block bg-white text-gray-700 font-semibold px-8 py-3 rounded-xl transition shadow border border-gray-200 hover:border-green-300">
+          Browse Categories
+        </a>
+      </div>
+    </div>
+    <div class="flex-1 flex justify-center">
+      <div class="w-80 h-80 bg-green-200 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-cart-shopping text-green-600 text-9xl"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Strip -->
+<section class="bg-white border-y border-gray-100 py-6">
+  <div class="max-w-screen-xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+    @for (feature of features; track feature.icon) {
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+          <i [class]="feature.icon + ' text-green-600'"></i>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-gray-800">{{ feature.title }}</p>
+          <p class="text-xs text-gray-500">{{ feature.desc }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="max-w-screen-xl mx-auto px-4 py-12">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">Shop by Category</h2>
+    <a routerLink="/categories" class="text-green-600 hover:underline text-sm font-medium">View all →</a>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+    @for (cat of categories; track cat._id) {
+      <div class="flex flex-col items-center gap-2 p-4 bg-white rounded-2xl shadow-sm hover:shadow-md hover:border-green-200 border border-transparent transition cursor-pointer group">
+        <img [src]="cat.image" [alt]="cat.name"
+          class="w-14 h-14 object-cover rounded-full group-hover:scale-110 transition-transform duration-300" />
+        <span class="text-xs text-gray-700 font-medium text-center">{{ cat.name }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="max-w-screen-xl mx-auto px-4 py-8 pb-16">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">Featured Products</h2>
+    <a routerLink="/products" class="text-green-600 hover:underline text-sm font-medium">View all →</a>
+  </div>
+
+  @if (isLoading) {
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      @for (i of [1,2,3,4,5,6,7,8]; track i) {
+        <div class="bg-white rounded-2xl shadow-sm p-4 animate-pulse">
+          <div class="bg-gray-200 rounded-xl h-48 mb-4"></div>
+          <div class="bg-gray-200 rounded h-4 mb-2"></div>
+          <div class="bg-gray-200 rounded h-4 w-2/3"></div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      @for (product of products; track product._id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  }
+</section>

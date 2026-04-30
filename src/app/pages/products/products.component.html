@@ -1,0 +1,62 @@
+<div class="max-w-screen-xl mx-auto px-4 py-10">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-800">All Products</h1>
+      <p class="text-gray-500 text-sm mt-1">{{ filteredProducts.length }} products found</p>
+    </div>
+    <div class="relative w-full md:w-80">
+      <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+      <input [(ngModel)]="searchTerm" (input)="onSearch()" type="text" placeholder="Search products..."
+        class="w-full pl-9 pr-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-green-500 outline-none transition" />
+    </div>
+  </div>
+
+  <!-- Loading Skeleton -->
+  @if (isLoading) {
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      @for (i of [1,2,3,4,5,6,7,8]; track i) {
+        <div class="bg-white rounded-2xl shadow-sm p-4 animate-pulse">
+          <div class="bg-gray-200 rounded-xl h-48 mb-4"></div>
+          <div class="bg-gray-200 rounded h-4 mb-2"></div>
+          <div class="bg-gray-200 rounded h-4 w-2/3 mb-3"></div>
+          <div class="bg-gray-200 rounded h-8"></div>
+        </div>
+      }
+    </div>
+  } @else if (!filteredProducts.length) {
+    <div class="text-center py-20">
+      <i class="fa-solid fa-magnifying-glass text-5xl text-gray-200 mb-4"></i>
+      <p class="text-gray-500">No products found for "{{ searchTerm }}"</p>
+    </div>
+  } @else {
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      @for (product of filteredProducts; track product._id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+
+    <!-- Pagination -->
+    @if (totalPages > 1) {
+      <div class="flex justify-center items-center gap-2 mt-10">
+        <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1"
+          class="px-4 py-2 rounded-lg border border-gray-300 text-sm hover:bg-green-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          <i class="fa-solid fa-chevron-left mr-1"></i> Prev
+        </button>
+        @for (page of pages; track page) {
+          <button (click)="goToPage(page)"
+            class="px-4 py-2 rounded-lg text-sm transition"
+            [class]="page === currentPage
+              ? 'bg-green-600 text-white shadow'
+              : 'border border-gray-300 hover:bg-green-50'">
+            {{ page }}
+          </button>
+        }
+        <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages"
+          class="px-4 py-2 rounded-lg border border-gray-300 text-sm hover:bg-green-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          Next <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+    }
+  }
+</div>

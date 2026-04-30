@@ -1,0 +1,48 @@
+<div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden group">
+  <!-- Image -->
+  <div class="relative overflow-hidden">
+    <a [routerLink]="['/product', product._id]">
+      <img [src]="product.imageCover" [alt]="product.title"
+           class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+    </a>
+    <!-- Wishlist Button -->
+    <button (click)="toggleWishlist()"
+      class="absolute top-3 right-3 bg-white rounded-full w-9 h-9 flex items-center justify-center shadow hover:scale-110 transition">
+      <i class="fa-heart text-lg transition-colors"
+         [class]="isWishlisted() ? 'fa-solid text-red-500' : 'fa-regular text-gray-400'"></i>
+    </button>
+    <!-- Category Badge -->
+    <span class="absolute top-3 left-3 bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">
+      {{ product.category?.name }}
+    </span>
+  </div>
+
+  <!-- Content -->
+  <div class="p-4">
+    <a [routerLink]="['/product', product._id]">
+      <h3 class="text-gray-800 font-semibold text-sm mb-1 line-clamp-2 hover:text-green-600 transition">
+        {{ product.title }}
+      </h3>
+    </a>
+
+    <!-- Rating -->
+    <div class="flex items-center gap-1 mb-2">
+      <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+      <span class="text-xs text-gray-500">{{ product.ratingsAverage }}</span>
+    </div>
+
+    <!-- Price + Cart -->
+    <div class="flex items-center justify-between mt-3">
+      <span class="text-green-600 font-bold text-lg">{{ product.price | currency:'EGP':'symbol':'1.0-0' }}</span>
+      <button (click)="addToCart()" [disabled]="addingToCart"
+        class="bg-green-600 hover:bg-green-700 disabled:bg-green-300 text-white text-sm px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+        @if (addingToCart) {
+          <i class="fa-solid fa-spinner fa-spin text-xs"></i>
+        } @else {
+          <i class="fa-solid fa-cart-plus text-xs"></i>
+        }
+        Add
+      </button>
+    </div>
+  </div>
+</div>
